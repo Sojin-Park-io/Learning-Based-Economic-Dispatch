@@ -1,24 +1,8 @@
-<div align="center">
+# Learning-Based Economic Dispatch
 
-# 🧠 Learning-Based Economic Dispatch
+Can a neural network learn economic dispatch without being shown the answers? This repository implements primal-dual learning for economic dispatch from scratch in NumPy.
 
-### Can a neural network learn economic dispatch without being shown the answers?
-
-**Primal-dual learning for economic dispatch, written from scratch in NumPy**
-
-![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)
-![Method](https://img.shields.io/badge/Method-primal--dual%20learning-6f42c1)
-![Framework](https://img.shields.io/badge/Framework-NumPy%20only-013243?logo=numpy&logoColor=white)
-![System](https://img.shields.io/badge/System-IEEE%2030--bus%20%7C%203--gen%20toy-0969da)
-![Reference](https://img.shields.io/badge/Reference-MATPOWER%20%2F%20MOST-e36209)
-
-**Sojin Park**
-
-[🧮 PDL code](pdl_numpy) · [📐 Reference solutions](reference_solution_matpower)
-
-</div>
-
----
+**Author:** Sojin Park
 
 ## 🎯 Goal
 
