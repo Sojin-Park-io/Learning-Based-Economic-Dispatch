@@ -1,16 +1,16 @@
 # Learning-Based Economic Dispatch
 
-Can a neural network learn economic dispatch without being shown the answers? This repository implements primal-dual learning for economic dispatch from scratch in NumPy.
+Primal-dual learning for economic dispatch, implemented from scratch in NumPy.
 
 **Author:** Sojin Park
 
 ## 🎯 Goal
 
-Economic dispatch (ED) is usually solved by an optimization solver. Here a neural network learns to solve it **without labelled optimal solutions**:
+Economic dispatch (ED) is usually solved by an optimization solver. In this repository a neural network learns to solve it **without labelled optimal solutions**.
 
-> The network maps demand to generator outputs and is trained directly on the Lagrangian of the ED problem. Network weights follow gradient descent, and the multiplier of the power-balance constraint is updated by dual ascent.
+The network maps demand to generator outputs and is trained directly on the Lagrangian of the ED problem. The network weights follow gradient descent, and the multiplier of the power-balance constraint is updated by dual ascent. At convergence the network output approaches the optimal dispatch and the multiplier approaches the system marginal price.
 
-At convergence the network output approaches the optimal dispatch and the multiplier approaches the system marginal price. Forward and backward propagation are implemented by hand, with no deep-learning framework.
+Forward and backward propagation are written by hand, with no deep-learning framework.
 
 ## 📂 Repository Contents
 
@@ -18,16 +18,6 @@ At convergence the network output approaches the optimal dispatch and the multip
 |---|---|---|
 | 🧮 [`pdl_numpy/`](pdl_numpy) | Python | Primal-dual learning for ED on a 3-generator toy system and the IEEE 30-bus system |
 | 📐 [`reference_solution_matpower/`](reference_solution_matpower) | MATLAB | Reference ED solutions (dispatch and marginal price) used to check the learned solution |
-
-## 🏷️ File Naming
-
-`<system>_<problem>_<method or variant>.<ext>`
-
-| Part | Values |
-|---|---|
-| `<system>` | `toy3gen`, `ieee30` |
-| `<problem>` | `ed` (economic dispatch) |
-| `<method or variant>` | `pdl_single_lambda`, `pdl_dual_network`, `reference_most_pmin`, `reference_most_fuel` |
 
 ## 🛠️ Requirements
 
@@ -46,7 +36,3 @@ python ieee30_ed_pdl_single_lambda.py    # reads data/*.xlsx
 
 1. `pdl_numpy/` runs on its own: the reference data it needs is already in `pdl_numpy/data/`.
 2. To regenerate that data, run the scripts in `reference_solution_matpower/` in MATLAB and copy the `Input_*.xlsx` / `Output_*.xlsx` files they write into `pdl_numpy/data/`.
-
-## 📄 License
-
-_To be added._
