@@ -18,7 +18,7 @@ L(theta, lambda) = sum_i cost_i(P_i) + lambda * (D - sum_i P_i)
 
 with two alternating updates per epoch:
 
-- `theta ← theta − alpha_theta · ∂L/∂theta` (backpropagation, implemented by hand)
+- `theta ← theta − alpha_theta · ∂L/∂theta` (backpropagation)
 - `lambda ← lambda − alpha_lambda · (sum_i P_i − D)`
 
 At convergence `lambda` approaches the system marginal price and `P` approaches the optimal dispatch.
