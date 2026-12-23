@@ -28,7 +28,7 @@ At convergence `lambda` approaches the system marginal price and `P` approaches 
 | Script | System | What it does |
 |---|---|---|
 | `toy3gen_ed_pdl_single_lambda.py` | 3 generators, `D` = 1400 MW, linear costs | Self-contained demonstration. Parameters and the known optimum are defined in the script. |
-| `ieee30_ed_pdl_single_lambda.py` | IEEE 30-bus (6 generators) | Final version. Network `[1, 512, 128, 4, 6]`, 10 000 epochs. Reports MAE, MSE and MAPE against the reference dispatch, the error of `lambda`, and training time. |
+| `ieee30_ed_pdl_single_lambda.py` | IEEE 30-bus (6 generators) | Final version. Network `[1, 512, 128, 4, 6]`, 10 000 epochs. Computes MAE, MSE and MAPE against the reference dispatch and the error of `lambda` (stored in the `perform_*` variables), and prints the training time. |
 
 Each script plots the convergence of the dispatch, of `lambda`, and of the power-balance error.
 

@@ -2,6 +2,8 @@
 
 Primal-dual learning for economic dispatch, implemented from scratch in NumPy.
 
+> 📝 **Study code.** This repository is practice code written to study learning-based optimization. It is a small-scale exercise on toy and IEEE test systems, not a validated research implementation or production software.
+
 **Author:** Sojin Park
 
 ## 🎯 Goal
