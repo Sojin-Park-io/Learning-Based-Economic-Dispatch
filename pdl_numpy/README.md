@@ -18,7 +18,7 @@ L(theta, lambda) = sum_i cost_i(P_i) + lambda * (D - sum_i P_i)
 
 with two alternating updates per epoch:
 
-- `theta ← theta − alpha_theta · ∂L/∂theta` (backpropagation)
+- `theta ← theta − alpha_theta · ∂L/∂theta` (backpropagation, implemented by hand)
 - `lambda ← lambda − alpha_lambda · (sum_i P_i − D)`
 
 At convergence `lambda` approaches the system marginal price and `P` approaches the optimal dispatch.
@@ -29,7 +29,6 @@ At convergence `lambda` approaches the system marginal price and `P` approaches 
 |---|---|---|
 | `toy3gen_ed_pdl_single_lambda.py` | 3 generators, `D` = 1400 MW, linear costs | Self-contained demonstration. Parameters and the known optimum are defined in the script. |
 | `ieee30_ed_pdl_single_lambda.py` | IEEE 30-bus (6 generators) | Final version. Network `[1, 512, 128, 4, 6]`, 10 000 epochs. Reports MAE, MSE and MAPE against the reference dispatch, the error of `lambda`, and training time. |
-| `ieee30_ed_pdl_dual_network.py` | IEEE 30-bus | Extension in which `lambda` is predicted by a second (dual) network instead of being a scalar, with demand sampled from a truncated normal distribution. |
 
 Each script plots the convergence of the dispatch, of `lambda`, and of the power-balance error.
 
@@ -37,12 +36,14 @@ Each script plots the convergence of the dispatch, of `lambda`, and of the power
 
 `data/` holds reference solutions produced by the MATLAB scripts in [`../reference_solution_matpower`](../reference_solution_matpower).
 
-| File | Columns |
-|---|---|
-| `Input_case_ieee30_*.xlsx` | bus load, bus marginal price |
-| `Output_case_ieee30_*.xlsx` | optimal `Pg`, `Pmax`, `Pmin`, cost coefficients, and for `_min` the multipliers of the generator limits |
+| File | Rows | Columns (no header row) |
+|---|---|---|
+| `Input_case_ieee30_min.xlsx` | 30 buses | bus load [MW], bus marginal price [$/MWh] |
+| `Output_case_ieee30_min.xlsx` | 6 generators | optimal `Pg`, `Pmax`, `Pmin`, cost coefficients `c2`, `c1`, `c0`, multiplier of the upper limit, multiplier of the lower limit |
 
-`_min` is used by `ieee30_ed_pdl_single_lambda.py` and `_fuel` by `ieee30_ed_pdl_dual_network.py`.
+`Input` is what the problem is given (the load) plus the price to reproduce; `Output` is the answer the network should reach (the optimal dispatch) plus the generator data needed to build the problem.
+
+The `_min` case used here sets a minimum generation of 20 MW on generators 1–3 and scales the total load to 510.2 MW. Its marginal price is 20 $/MWh, set by generator 1.
 
 ## ▶️ How to run
 
@@ -51,7 +52,6 @@ Run from this folder, because the data paths are relative (`data/...`).
 ```bash
 python toy3gen_ed_pdl_single_lambda.py
 python ieee30_ed_pdl_single_lambda.py
-python ieee30_ed_pdl_dual_network.py
 ```
 
 ## 🛠️ Requirements

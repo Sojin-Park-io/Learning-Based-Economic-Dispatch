@@ -34,5 +34,7 @@ python ieee30_ed_pdl_single_lambda.py    # reads data/*.xlsx
 
 ## ▶️ Run Order
 
-1. `pdl_numpy/` runs on its own: the reference data it needs is already in `pdl_numpy/data/`.
-2. To regenerate that data, run the scripts in `reference_solution_matpower/` in MATLAB and copy the `Input_*.xlsx` / `Output_*.xlsx` files they write into `pdl_numpy/data/`.
+The Python scripts can be run straight away; MATLAB is not needed.
+
+1. **Run the learning code.** The scripts in `pdl_numpy/` compare what the network learned with a solver's answer. That answer is stored in `pdl_numpy/data/` and ships with the repository.
+2. **Optional: rebuild the solver's answer.** The files in `pdl_numpy/data/` were produced by the MATLAB script in `reference_solution_matpower/`. Run it only if you want to change the test case (costs, limits or load); then copy the `Input_*.xlsx` and `Output_*.xlsx` files it writes into `pdl_numpy/data/`.

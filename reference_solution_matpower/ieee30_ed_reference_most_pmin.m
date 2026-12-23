@@ -23,7 +23,7 @@ casefiles = "case_ieee30";
 % Pg1 = r1.gen(:, 2);
 % lam1 = r1.bus(:, 14);
 
-%% Modify the case: minimum generation, linear costs, total load of 509 MW
+%% Modify the case: minimum generation, linear costs, total load of 510.2 MW
 mpc = loadcase(casefiles);
 mpopt = mpoption('verbose', 2, 'most.solver', 'GUROBI');
 mpopt = mpoption(mpopt, 'most.dc_model', 0);
@@ -36,7 +36,7 @@ mpc.gencost(:,5) = 0;
 mpc.gencost(:,6) = [20, 10, 30, 40, 50, 60]';
 Load = mpc.bus(:,3);
 Load_sum = sum(Load);
-mpc.bus(:,3) = Load*509/Load_sum;
+mpc.bus(:,3) = Load*510.2/Load_sum;
 Load = mpc.bus(:,3);
 
 %% Solve with MOST and read the dispatch and multipliers
