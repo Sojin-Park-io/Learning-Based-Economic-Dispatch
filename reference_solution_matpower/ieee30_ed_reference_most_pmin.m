@@ -11,17 +11,6 @@ close all
 
 %% Case selection
 casefiles = "case_ieee30";
-%casefiles = ["case_ieee30"];
-
-
-% mpc = loadcase(casefiles);
-% mpc.branch(:, 6) = 0; % disable line flow limits (mimic no network case)
-% mpc.gencost(:,5) = 0;
-% mpc.gencost(:,6) = [20, 10, 30, 40, 50, 60]';
-% mpopt = mpoption('verbose', 2, 'most.solver', 'GUROBI');
-% r1 = rundcopf(mpc, mpopt);
-% Pg1 = r1.gen(:, 2);
-% lam1 = r1.bus(:, 14);
 
 %% Modify the case: minimum generation, linear costs, total load of 510.2 MW
 mpc = loadcase(casefiles);
